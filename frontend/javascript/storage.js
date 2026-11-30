@@ -6,7 +6,8 @@
 // Centralized names for Local Storage keys
 const STORAGE_KEYS = {
     USERS: "expense_tracker_users",
-    SESSION: "expense_tracker_session"
+    SESSION: "expense_tracker_session",
+    CATEGORIES: "expense_tracker_categories"
 };
 
 
@@ -94,6 +95,28 @@ function clearSession() {
     localStorage.removeItem(STORAGE_KEYS.SESSION);
 }
 
+// CATEGORY STORAGE FUNCTIONS
+
+// Retrieve all stored categories
+function getCategories() {
+    const categories = getStoredData(STORAGE_KEYS.CATEGORIES, []);
+
+    return Array.isArray(categories) ? categories : [];
+}
+
+// Save the complete categories array
+function saveCategories(categories) {
+
+    if (!Array.isArray(categories)) {
+        throw new TypeError("Categories must be an array.");
+    }
+
+    localStorage.setItem(
+        STORAGE_KEYS.CATEGORIES,
+        JSON.stringify(categories)
+    );
+}
+
 // PUBLIC STORAGE API
 
 window.ExpenseStorage = {
@@ -101,5 +124,7 @@ window.ExpenseStorage = {
     saveUsers,
     getSession,
     saveSession,
-    clearSession
+    clearSession,
+    getCategories,
+    saveCategories
 };
