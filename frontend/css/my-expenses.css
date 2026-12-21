@@ -662,13 +662,11 @@ body {
     flex-shrink: 0;
 }
 
-.filter-categories,
 .filter-payments,
 .sorting {
     min-width: 0;
 }
 
-.select-categories,
 .select-payments,
 .select-sorting {
     width: 100%;
@@ -680,10 +678,6 @@ body {
     cursor: pointer;
 }
 
-.select-categories {
-    min-width: 145px;
-}
-
 .select-payments {
     min-width: 130px;
 }
@@ -692,7 +686,6 @@ body {
     min-width: 155px;
 }
 
-.select-categories:focus,
 .select-payments:focus,
 .select-sorting:focus {
     outline: none;
@@ -1004,7 +997,7 @@ body {
     position: relative;
 }
 
-.select-categories,
+
 .select-payments,
 .select-sorting {
     appearance: none;
@@ -1013,7 +1006,7 @@ body {
     padding-right: 38px;
 }
 
-.filter-categories::after,
+
 .filter-payments::after,
 .sorting::after {
     content: "";

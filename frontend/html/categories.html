@@ -33,21 +33,6 @@
                     Categories
                 </a>
 
-                <a href="reports.html" class="nav-link">
-                    <span>📈</span>
-                    Reports
-                </a>
-
-                <a href="profile.html" class="nav-link">
-                    <span>👤</span>
-                    Profile
-                </a>
-
-                <a href="settings.html" class="nav-link">
-                    <span>⚙️</span>
-                    Settings
-                </a>
-
             </nav>
 
             <div class="logout-section">
@@ -146,8 +131,7 @@
                     <button
                         type="button"
                         id="searchCategoriesButton"
-                        class="category-search-button"
-                    >
+                        class="category-search-button">
                         <span aria-hidden="true"></span>
                         Search
                     </button>
@@ -163,17 +147,6 @@
                             <option value="all">All Categories</option>
                             <option value="with-expenses">With Expenses</option>
                             <option value="without-expenses">No Expenses</option>
-                        </select>
-                    </div>
-
-                    <div class="filter-control">
-                        <label for="categorySort" class="visually-hidden">
-                            Sort categories
-                        </label>
-                        <select id="categorySort">
-                            <option value="highest">Highest Spend</option>
-                            <option value="lowest">Lowest Spend</option>
-                            <option value="alphabetical">Alphabetical</option>
                         </select>
                     </div>
 
@@ -204,7 +177,6 @@
                 </div>
 
                 <div class="category-grid" id="categoryGrid">
-
 
                 </div>
 
@@ -373,6 +345,7 @@
     </div>
 
     <script src="../javascript/storage.js" defer></script>
+    <script src="../javascript/app.js" defer></script>
     <script src="../javascript/categories.js" defer></script>
 </body>
 </html>

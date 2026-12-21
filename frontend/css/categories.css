@@ -213,7 +213,7 @@ select:focus-visible {
 
 
 /* =========================================================
-   LOGOUT
+                        LOGOUT
    ========================================================= */
 
 .logout-section {
@@ -240,7 +240,7 @@ select:focus-visible {
 }
 
 /* =====================================================
-   SECTION 4: PAGE HEADER
+                 PAGE HEADER
    ===================================================== */
 
 .categories-header {
@@ -314,7 +314,7 @@ select:focus-visible {
 
 
 /* =====================================================
-   SECTION 5: SUMMARY CARDS
+                    SUMMARY CARDS
    ===================================================== */
 
 .category-summary {
@@ -387,7 +387,7 @@ select:focus-visible {
 
 
 /* =====================================================
-   SECTION 6: SEARCH AND FILTER TOOLBAR
+             SEARCH AND FILTER TOOLBAR
    ===================================================== */
 
 .category-toolbar {
@@ -516,7 +516,7 @@ select:focus-visible {
 }
 
 /* =====================================================
-   SECTION 7: CATEGORY SECTION HEADER
+             CATEGORY SECTION HEADER
    ===================================================== */
 
 .category-list-section {
@@ -547,7 +547,7 @@ select:focus-visible {
 }
 
 /* =====================================================
-   SECTION 8: CATEGORY GRID
+            CATEGORY GRID
    ===================================================== */
 
 .category-grid {
@@ -557,7 +557,7 @@ select:focus-visible {
 }
 
 /* =====================================================
-   SECTION 9: CATEGORY CARD
+         CATEGORY CARD
    ===================================================== */
 
 .category-card {
@@ -590,6 +590,86 @@ select:focus-visible {
     align-items: flex-start;
     justify-content: space-between;
     gap: 12px;
+}
+
+.category-actions {
+    position: relative;
+    flex-shrink: 0;
+    display: inline-block;
+}
+
+.category-menu-button {
+    background: transparent;
+    border: none;
+    padding: 4px 8px;
+    font-size: 22px;
+    line-height: 1;
+    color: var(--text-secondary);
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+.category-menu-button:hover {
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+/* Dropdown menu container */
+.category-menu {
+    display: flex;
+    position: absolute;
+    right: 0;
+    top: calc(100% + 6px);
+    z-index: 20;
+
+    min-width: 130px;
+    padding: 6px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    box-shadow: 0 10px 25px rgba(20, 50, 35, 0.12);
+
+    flex-direction: column;
+    gap: 2px;
+}
+
+/* Visible state toggled via JS */
+.category-menu.open {
+    display: flex;
+}
+.category-menu[hidden] {
+    display: none;
+}
+
+/* Edit & Delete buttons inside dropdown */
+.category-menu-edit,
+.category-menu-delete {
+    width: 100%;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 500;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.category-menu-edit:hover {
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+.category-menu-delete {
+    color: var(--danger);
+}
+
+.category-menu-delete:hover {
+    background: var(--danger-light);
+}
+
+.category-card:has(.category-menu.open) {
+    z-index: 15;
 }
 
 .category-identity {
@@ -660,213 +740,17 @@ select:focus-visible {
     font-size: 12px;
 }
 
-/* =====================================================
-   SECTION 10: SPENDING AMOUNT AND SHARE
-   ===================================================== */
-
-.category-spending {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-}
-
-.spent-amount {
-    font-size: 27px;
-    line-height: 1.3;
-    font-weight: 700;
-    letter-spacing: -0.6px;
-}
-
-.spending-share {
-    color: var(--text-secondary);
-    font-size: 12px;
-}
-
-/* =====================================================
-   SECTION 11: SPENDING SHARE PROGRESS BAR
-   ===================================================== */
-
-.spending-progress {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.progress-track,
-.budget-track {
-    width: 100%;
-    height: 7px;
-    overflow: hidden;
-
-    background: #e8eee9;
-    border-radius: 999px;
-}
-
-.progress-fill,
-.budget-fill {
-    height: 100%;
-    border-radius: inherit;
-    background: var(--primary);
-    transition: width 0.25s ease;
-}
-
-/* =====================================================
-   SECTION 12: CATEGORY BUDGET
-   ===================================================== */
-
-.category-budget {
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-
-    padding-top: 16px;
-    border-top: 1px solid #edf1ee;
-}
+/* Budget heading - label and amount alignment */
 
 .budget-heading {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
-
-    font-size: 12px;
-}
-
-.budget-heading span {
-    color: var(--text-secondary);
-}
-
-.budget-heading strong {
-    white-space: nowrap;
-    font-size: 13px;
-}
-
-.category-budget > p {
-    color: var(--text-secondary);
-    font-size: 11px;
-}
-
-/* Future over-budget state */
-.category-card.over-budget .budget-fill {
-    background: var(--danger);
-}
-
-.category-card.over-budget .category-budget > p {
-    color: var(--danger);
-    font-weight: 600;
+    gap: 12px;
 }
 
 /* =====================================================
-   SECTION 13: VIEW EXPENSES ACTION
-   ===================================================== */
-
-.view-expenses-link {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-
-    margin-top: auto;
-    padding-top: 15px;
-    border-top: 1px solid #edf1ee;
-
-    color: var(--primary);
-    font-weight: 600;
-    font-size: 13px;
-}
-
-.view-expenses-link span {
-    font-size: 17px;
-    transition: transform 0.2s ease;
-}
-
-.view-expenses-link:hover {
-    color: var(--primary-dark);
-}
-
-.view-expenses-link:hover span {
-    transform: translateX(3px);
-}
-
-
-/* =====================================================
-   SECTION 14: CATEGORY ACTION MENU
-   ===================================================== */
-
-.category-menu-wrapper {
-    position: relative;
-    flex-shrink: 0;
-}
-
-.category-menu-button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 34px;
-    height: 34px;
-    border: none;
-    border-radius: 50%;
-
-    background: transparent;
-    color: #59665e;
-    cursor:pointer;
-    font-size: 22px;
-    line-height: 1;
-}
-
-.category-menu-button:hover,
-.category-menu-button[aria-expanded="true"] {
-    background: #eef4ef;
-}
-
-.category-action-menu {
-    position: absolute;
-    top: calc(100% + 6px);
-    right: 0;
-    z-index: 20;
-
-    width: 190px;
-    padding: 6px;
-
-    background: #ffffff;
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-sm);
-    box-shadow: 0 10px 28px rgba(15, 35, 25, 0.15);
-}
-
-.category-action-menu[hidden] {
-    display: none;
-}
-
-.category-action-menu button {
-    display: block;
-    width: 100%;
-    padding: 10px;
-
-    border: none;
-    border-radius: 6px;
-    background: transparent;
-
-    color: var(--text-primary);
-    text-align: left;
-    font-size: 12px;
-}
-
-.category-action-menu button:hover {
-    background: #f1f6f2;
-}
-
-.category-action-menu .delete-category-action {
-    color: var(--danger);
-}
-
-.category-action-menu .delete-category-action:hover {
-    background: var(--danger-light);
-}
-
-/* =====================================================
-   SECTION 15: EMPTY STATE
+            EMPTY STATE
    ===================================================== */
 
 .category-empty-state {
@@ -893,8 +777,9 @@ select:focus-visible {
 }
 
 
+
 /* =====================================================
-   SECTION 16: MODAL OVERLAY
+               MODAL OVERLAY
    ===================================================== */
 
 .modal-overlay {
@@ -916,7 +801,7 @@ select:focus-visible {
 }
 
 /* =====================================================
-   SECTION 17: MODAL CONTAINER
+             MODAL CONTAINER
    ===================================================== */
 
 .category-modal {
@@ -947,7 +832,7 @@ select:focus-visible {
 }
 
 /* =====================================================
-   SECTION 18: MODAL HEADER
+                 MODAL HEADER
    ===================================================== */
 
 .modal-header {
@@ -992,7 +877,7 @@ select:focus-visible {
 }
 
 /* =====================================================
-   SECTION 19: MODAL FORM FIELDS
+             MODAL FORM FIELDS
    ===================================================== */
 
 #addCategoryForm,
@@ -1046,7 +931,7 @@ select:focus-visible {
 }
 
 /* =====================================================
-   SECTION 20: ICON PICKER
+             ICON PICKER
    ===================================================== */
 
 .icon-picker {
@@ -1108,7 +993,7 @@ select:focus-visible {
 }
 
 /* =====================================================
-   SECTION 21: MODAL ACTION BUTTONS
+             MODAL ACTION BUTTONS
    ===================================================== */
 
 .modal-actions {
@@ -1167,7 +1052,7 @@ select:focus-visible {
 
 
 /* =====================================================
-   SECTION 22: TABLET RESPONSIVENESS
+                 TABLET RESPONSIVENESS
    ===================================================== */
 
 @media (max-width: 1100px) {
@@ -1204,7 +1089,7 @@ select:focus-visible {
 }
 
 /* =====================================================
-   SECTION 23: MOBILE RESPONSIVENESS
+             MOBILE RESPONSIVENESS
    ===================================================== */
 
 @media (max-width: 700px) {
@@ -1278,7 +1163,7 @@ select:focus-visible {
 }
 
 /* =====================================================
-   SECTION 24: SMALL MOBILE SCREENS
+             SMALL MOBILE SCREENS
    ===================================================== */
 
 @media (max-width: 380px) {
