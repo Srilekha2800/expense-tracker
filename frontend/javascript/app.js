@@ -59,7 +59,7 @@ document.addEventListener("DOMContentLoaded",() => {
             ExpenseStorage.clearSession();
 
             // Redirect to login
-            window.location.replace("login.html");
+            window.location.href = "login.html";
         });
     }
 });

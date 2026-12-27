@@ -299,7 +299,8 @@ body {
     display: flex;
 }
 
-.expense-modal {
+.expense-modal,
+.income-modal {
     width: 100%;
     max-width: 520px;
     max-height: 90vh;
@@ -662,11 +663,13 @@ body {
     flex-shrink: 0;
 }
 
+.filter-transactions,
 .filter-payments,
 .sorting {
     min-width: 0;
 }
 
+.select-transactions,
 .select-payments,
 .select-sorting {
     width: 100%;
@@ -678,6 +681,7 @@ body {
     cursor: pointer;
 }
 
+.select-transactions,
 .select-payments {
     min-width: 130px;
 }
@@ -686,6 +690,7 @@ body {
     min-width: 155px;
 }
 
+.select-transactions:focus,
 .select-payments:focus,
 .select-sorting:focus {
     outline: none;
@@ -934,6 +939,9 @@ body {
 
     display: none;
 
+    flex-direction: column;
+    gap: 2px;
+
     width: 120px;
 
     padding: 6px;
@@ -950,10 +958,6 @@ body {
 
 .action-menu.active {
     display: flex;
-
-    flex-direction: column;
-
-    gap: 2px;
 }
 
 .action-menu button {
@@ -987,17 +991,26 @@ body {
     background-color: #FEF2F2;
 }
 
+.expense-amount {
+    color: #DC2626;
+}
+
+.income-amount {
+    color: #16A34A;
+}
+
 /* =========================================
    CUSTOM DROPDOWN ARROWS
    ========================================= */
 
+.filter-transactions,
 .filter-categories,
 .filter-payments,
 .sorting {
     position: relative;
 }
 
-
+.select-transactions,
 .select-payments,
 .select-sorting {
     appearance: none;
@@ -1006,7 +1019,7 @@ body {
     padding-right: 38px;
 }
 
-
+.filter-transactions::after,
 .filter-payments::after,
 .sorting::after {
     content: "";
@@ -1027,91 +1040,6 @@ body {
     pointer-events: none;
 }
 
-/* =========================================
-   BULK SELECTION ACTIONS
-   ========================================= */
-
-.bulk-actions {
-    display: none;
-
-    justify-content: space-between;
-    align-items: center;
-
-    gap: 15px;
-
-    margin-bottom: 16px;
-    padding: 12px 14px;
-
-    border: 1px solid #D1FAE5;
-    border-radius: 8px;
-
-    background-color: #F0FDF4;
-}
-
-.bulk-actions.active {
-    display: flex;
-}
-
-.selected-count {
-    color: #166534;
-    font-size: 14px;
-    font-weight: 600;
-}
-
-.bulk-action-buttons {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.bulk-cancel-button,
-.bulk-delete-button {
-    padding: 8px 14px;
-
-    border-radius: 7px;
-
-    font-size: 13px;
-    font-weight: 600;
-
-    cursor: pointer;
-}
-
-.bulk-cancel-button {
-    border: 1px solid #D1D5DB;
-
-    background-color: #FFFFFF;
-
-    color: #475569;
-}
-
-.bulk-cancel-button:hover {
-    background-color: #F8FAFC;
-}
-
-.bulk-delete-button {
-    border: 1px solid #14532D;
-
-    background-color: #166534;
-
-    color: #FFFFFF;
-}
-
-.bulk-delete-button:hover {
-    background-color: #14532D;
-}
-
-.checkbox-column {
-    width: 45px;
-
-    text-align: center;
-}
-
-.checkbox-column input {
-    width: 16px;
-    height: 16px;
-
-    cursor: pointer;
-}
 
 /* ==================================================
    9. TABLE SCROLLING
@@ -1125,59 +1053,6 @@ body {
 .expenses-list {
     overflow-x: auto;
 }
-
-
-/* ==================================================
-   10. PAGINATION
-   ================================================== */
-
-.pagination {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 14px;
-    margin-top: 18px;
-    padding-top: 16px;
-    border-top: 1px solid #E2E8F0;
-}
-
-.pagination p {
-    color: #64748B;
-    font-size: 13px;
-}
-
-.pagination span {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-}
-
-.pagination button {
-    min-width: 34px;
-    padding: 7px 10px;
-    border: 1px solid #D1D5DB;
-    border-radius: 7px;
-    background-color: #FFFFFF;
-    color: #475569;
-    font-size: 13px;
-    transition: background-color 0.2s ease,
-                color 0.2s ease;
-}
-
-.pagination button:hover {
-    background-color: #EEF2FF;
-    color: #4338CA;
-}
-
-/* The middle button represents page 1 in your static example */
-
-.pagination button:nth-child(2) {
-    border-color: #4F46E5;
-    background-color: #4F46E5;
-    color: #FFFFFF;
-}
-
 
 /* ==================================================
    11. TABLET RESPONSIVENESS

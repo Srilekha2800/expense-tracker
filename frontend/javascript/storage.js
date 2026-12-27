@@ -4,7 +4,8 @@
 const STORAGE_KEYS = {
     USERS: "expense_tracker_users",
     SESSION: "expense_tracker_session",
-    CATEGORIES: "expense_tracker_categories"
+    CATEGORIES: "expense_tracker_categories",
+    TRANSACTIONS: "expense_tracker_transactions"
 };
 
 
@@ -44,7 +45,7 @@ function getUsers() {
 function saveUsers(users) {
     if(!Array.isArray(users))
     {
-        throw new TypeError("users must be an array.");
+        throw new TypeError("Users must be an array.");
     }
 
     localStorage.setItem(
@@ -100,6 +101,24 @@ function saveCategories(categories)
     }
     localStorage.setItem(STORAGE_KEYS.CATEGORIES,JSON.stringify(categories));
 }
+
+// retrieve the transactions
+function getTransactions() 
+{
+    const transactions = getStoredData(STORAGE_KEYS.TRANSACTIONS,[]);
+    return Array.isArray(transactions)? transactions : [];
+}
+
+// Save the transactions
+function saveTransactions(transactions)
+{
+    if(!Array.isArray(transactions))
+    {
+        throw new TypeError("Transactions must be an array.");
+    }
+    localStorage.setItem(STORAGE_KEYS.TRANSACTIONS,JSON.stringify(transactions));
+}
+
 // Public storage API
 
 window.ExpenseStorage = {
@@ -109,5 +128,7 @@ window.ExpenseStorage = {
     saveSession,
     clearSession,
     getCategories,
-    saveCategories
+    saveCategories,
+    getTransactions,
+    saveTransactions
 };

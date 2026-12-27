@@ -7,6 +7,7 @@
 
     <link rel="stylesheet" href="../css/my-expenses.css">
 
+    <script src="../javascript/storage.js" defer></script>
     <script src="../javascript/app.js" defer></script>
     <script src="../javascript/my-expenses.js" defer></script>
     
@@ -73,27 +74,23 @@
 
                 <div class="header-actions">
 
-                    <button class="add-expense-button" type="button">
+                    <button class="add-expense-button" type="button" id="openAddExpense">
                         + Add Expense
                     </button>
 
-                    <button class="add-income-button" type="button">
+                    <button class="add-income-button" type="button" id="openAddIncome">
                         + Add Income
                     </button>
-
-                    <div class="profile-summary">
-                        <span>👤</span>
-                    </div>
 
                 </div>
 
             </header>
 
             <!-- =========================================
-                ADD EXPENSE MODAL
-                ========================================= -->
+                 ADD EXPENSE MODAL
+                 ========================================= -->
 
-            <div class="modal-overlay" id="expenseModal">
+            <div class="modal-overlay" id="addExpenseModal">
 
                 <div class="expense-modal">
 
@@ -107,13 +104,13 @@
                         <button
                             type="button"
                             class="modal-close"
-                            data-close="expenseModal">
+                            data-close="addExpenseModal">
                             ×
                         </button>
 
                     </div>
 
-                    <form class="transaction-form">
+                    <form id="expense-transaction-form" class="transaction-form">
 
                         <div class="form-group">
 
@@ -126,23 +123,6 @@
                                 id="expense-title"
                                 name="expense-title"
                                 placeholder="Enter expense title"
-                                required>
-
-                        </div>
-
-                        <div class="form-group">
-
-                            <label for="expense-amount">
-                                Amount
-                            </label>
-
-                            <input
-                                type="number"
-                                id="expense-amount"
-                                name="expense-amount"
-                                placeholder="Enter amount"
-                                min="0"
-                                step="0.01"
                                 required>
 
                         </div>
@@ -200,6 +180,25 @@
 
                         <div class="form-group">
 
+                            <label for="expense-amount">
+                                Amount
+                            </label>
+
+                            <input
+                                type="number"
+                                id="expense-amount"
+                                name="expense-amount"
+                                placeholder="Enter amount"
+                                min="0"
+                                step="0.01"
+                                required>
+
+                        </div>
+
+                        
+
+                        <div class="form-group">
+
                             <label for="expense-payment">
                                 Payment Method
                             </label>
@@ -242,7 +241,7 @@
                             <button
                                 type="button"
                                 class="cancel-button"
-                                data-close="expenseModal">
+                                data-close="addExpenseModal">
                                 Cancel
                             </button>
 
@@ -261,28 +260,31 @@
             </div>
 
 
+            <!-- =========================================
+                 ADD INCOME MODAL
+                 ========================================= -->
 
-            <div class="modal-overlay" id="incomeModal">
+            <div class="modal-overlay" id="addIncomeModal">
 
                 <div class="income-modal">
 
                     <div class="modal-header">
 
                         <div>
-                            <h2>Add Expense</h2>
-                            <p>Enter the details of your expense.</p>
+                            <h2>Add Income</h2>
+                            <p>Enter the details of your income.</p>
                         </div>
 
                         <button
                             type="button"
                             class="modal-close"
-                            data-close="incomeModal">
+                            data-close="addIncomeModal">
                             ×
                         </button>
 
                     </div>
 
-                    <form class="transaction-form">
+                    <form id="income-transaction-form" class="transaction-form">
 
                         <div class="form-group">
 
@@ -317,55 +319,21 @@
                         </div>
 
                         <div class="form-group">
+                            <label for="income-source">Income Source</label>
 
-                            <label for="income-category">
-                                Category
-                            </label>
+                            <select id="income-source" name="income-source" required>
 
-                            <select
-                                id="income-category"
-                                name="income-category"
-                                required>
-
-                                <option value="">
-                                    Select Category
-                                </option>
-
-                                <option value="Housing">
-                                    Housing
-                                </option>
-
-                                <option value="Food & Dining">
-                                    Food & Dining
-                                </option>
-
-                                <option value="Entertainment">
-                                    Entertainment
-                                </option>
-
-                                <option value="Transportation">
-                                    Transportation
-                                </option>
-
-                                <option value="Utilities">
-                                    Utilities
-                                </option>
-
-                                <option value="Work & Tech">
-                                    Work & Tech
-                                </option>
-
-                                <option value="Health & Fitness">
-                                    Health & Fitness
-                                </option>
-
-                                <option value="Shopping">
-                                    Shopping
-                                </option>
+                                <option value="">Select Income Source</option>
+                                <option value="Salary">Salary</option>
+                                <option value="Freelance">Freelance</option>
+                                <option value="Business">Business</option>
+                                <option value="Investment">Investment</option>
+                                <option value="Gift">Gift</option>
+                                <option value="Other">Other</option>
 
                             </select>
-
                         </div>
+
 
                         <div class="form-group">
 
@@ -411,7 +379,7 @@
                             <button
                                 type="button"
                                 class="cancel-button"
-                                data-close="incomeModal">
+                                data-close="addIncomeModal">
                                 Cancel
                             </button>
 
@@ -504,6 +472,16 @@
                     
                     <div class="filter">
 
+                        <div class="filter-transactions">
+
+                            <select class="select-transactions">
+
+                                <option value="All">All Transactions</option>
+                                <option value="Expense">Expense</option>
+                                <option value="Income">Income</option>
+                            </select>
+                        </div>
+
                         <div class="filter-payments">
 
                             <select class="select-payments">
@@ -541,7 +519,7 @@
 
                 <div class="list-heading">
                     <h3>
-                        Expenses
+                        Transactions
                     </h3>
                 </div>
                 
@@ -554,25 +532,23 @@
                     <thead>
                         <tr>
                             <th>Title</th>
-                            <th>Category</th>
+                            <th>Category/Source</th>
                             <th>Date</th>
+                            <th>Type</th>
                             <th>Payment Method</th>
                             <th>Amount</th>
                             <th>Actions</th>
                         </tr>
                     </thead>
 
-                    <tbody>
+                    <tbody id="transactionsTableBody">
 
-                        <tr>
-
-                            <td class="checkbox-column">
-                                <input type="checkbox" class="expense-checkbox">
-                            </td>
+                        <!-- <tr>
 
                             <td>Groceries</td>
                             <td>Housing</td>
                             <td>20-09-2026</td>
+                            <td>Expense</td>
                             <td>UPI</td>
                             <td>₹2500</td>
 
@@ -597,46 +573,12 @@
 
                             </td>
 
-                        </tr>
+                        </tr> -->
 
                     </tbody>
 
                 </table>
-
-
-                <div class="bulk-actions" id="bulkActions">
-
-                    <span class="selected-count">
-                        0 expenses selected
-                    </span>
-
-                    <div class="bulk-action-buttons">
-
-                        <button
-                            type="button"
-                            class="bulk-cancel-button">
-                            Cancel
-                        </button>
-
-                        <button
-                            type="button"
-                            class="bulk-delete-button">
-                            Delete Selected
-                        </button>
-
-                    </div>
-
-                </div>
-                <div class="pagination">
-                    <p>
-                        Showing 1 to 1 out of 1 items
-                    </p>
-                    <span>
-                        <button>Previous</button>
-                        <button>1</button>
-                        <button>Next</button>
-                    </span>
-                </div>
+                
             </section>
         </main>
     </div>
