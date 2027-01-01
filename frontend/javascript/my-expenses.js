@@ -7,7 +7,7 @@ document.addEventListener("DOMContentLoaded", function() {
     
     loadExpenseCategories();
 
-     loadQuickCategoryFilters();
+    loadQuickCategoryFilters();
 
     loadTransactions();
 
@@ -630,7 +630,7 @@ function loadTransactions() {
 }
 
 // ===================================
-// Search and Filter Features
+// Search and Filter Transactions
 // ===================================
 
 const searchInput = document.getElementById("searchInput");

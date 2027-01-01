@@ -1,5 +1,5 @@
 // ==========================================
-// 1. SELECT REQUIRED HTML ELEMENTS
+//  SELECT REQUIRED HTML ELEMENTS
 // ==========================================
 
 const openCategoryButton = document.getElementById("openAddCategory");
@@ -32,7 +32,7 @@ let selectedDeleteCategoryId = null;
 
 
 // ==========================================
-// 2. MODAL OPENING AND CLOSING
+//  MODAL OPENING AND CLOSING
 // ==========================================
 
 // Open Add Category modal
@@ -70,7 +70,7 @@ closeModalButtons.forEach(function (button) {
 
 
 // ==========================================
-// 3. HANDLE ADD CATEGORY FORM SUBMISSION
+//  HANDLE ADD CATEGORY FORM SUBMISSION
 // ==========================================
 
 addCategoryForm.addEventListener("submit", function (event) {
@@ -156,7 +156,6 @@ addCategoryForm.addEventListener("submit", function (event) {
     const duplicateCategory = existingCategories.some(category =>
 
         category.userId === currentSession.userId &&
-        category.isActive !== false &&
         category.name.trim().toLowerCase() === categoryName.toLowerCase()
 
     );
@@ -217,7 +216,7 @@ addCategoryForm.addEventListener("submit", function (event) {
 
 
 // ==========================================
-// 4. RENDER ONE CATEGORY CARD
+//  RENDER ONE CATEGORY CARD
 // ==========================================
 
 function renderCategory(category) {
@@ -412,7 +411,7 @@ function renderCategory(category) {
 
 
 // ==========================================
-// 5. HANDLE EDIT AND DELETE MENU CLICKS
+//  HANDLE EDIT AND DELETE MENU CLICKS
 // ==========================================
 
 categoryGrid.addEventListener("click", function (event) {
@@ -466,7 +465,7 @@ categoryGrid.addEventListener("click", function (event) {
 
 
 // ==========================================
-// 6. OPEN AND POPULATE EDIT CATEGORY MODAL
+//  OPEN AND POPULATE EDIT CATEGORY MODAL
 // ==========================================
 
 function openEditCategory(categoryId) {
@@ -550,7 +549,7 @@ function openEditCategory(categoryId) {
 
 
 // ==========================================
-// 7. HANDLE EDIT CATEGORY FORM SUBMISSION
+//  HANDLE EDIT CATEGORY FORM SUBMISSION
 // ==========================================
 
 editCategoryForm.addEventListener("submit", function (event) {
@@ -728,7 +727,7 @@ editCategoryForm.addEventListener("submit", function (event) {
 
 
 // ==========================================
-// 8. OPEN DELETE CONFIRMATION MODAL
+//  OPEN DELETE CONFIRMATION MODAL
 // ==========================================
 
 function openDeleteCategory(categoryId) {
@@ -793,7 +792,7 @@ function openDeleteCategory(categoryId) {
 
 
 // ==========================================
-// 9. CONFIRM CATEGORY DEACTIVATION
+//  CONFIRM CATEGORY DEACTIVATION
 // ==========================================
 
 confirmDeleteCategory.addEventListener("click", function () {
@@ -880,47 +879,84 @@ confirmDeleteCategory.addEventListener("click", function () {
 
 });
 
+// ============================
+// SEARCH AND FILTER CATEGORIES
+// ============================
 
+const searchInput = document.getElementById("categorySearch");
+const searchButton = document.getElementById("searchCategoriesButton");
+
+const categoryFilter = document.getElementById("categoryFilter");
+const spendingPeriod = document.getElementById("spendingPeriod");
+
+function filterCategories(userCategories)
+{
+    const searchCategory = searchInput.value.trim().toLowerCase();
+    const selectedType = categoryFilter.value;
+    const selectedStatus = spendingPeriod.value;
+
+    const filteredCategories = userCategories.filter( function(category) {
+    
+    const matchesSearch = (category.name || "").toLowerCase().includes(searchCategory);
+
+    // Filter categories based on transaction count
+    const transactionCount = Number(category.transactionCount || 0);
+
+    const matchesType = selectedType === "all" || (selectedType === "with-expenses" && category.transactionCount > 0) 
+        || (selectedType === "without-expenses" && category.transactionCount === 0);
+
+    // Filter active and inactive categories
+    const isActive = category.isActive !== false;
+
+    const matchesStatus =
+        (selectedStatus === "active" && isActive) ||
+        (selectedStatus === "in-active" && !isActive);
+
+    return matchesSearch && matchesType && matchesStatus;
+    });
+    renderCategories(filteredCategories);    
+}
+
+// Search button
+searchButton.addEventListener("click", function() {
+    loadCategories();
+});
+
+// category Filter
+categoryFilter.addEventListener("change", function(){
+    loadCategories();
+});
+
+// Active / Inactive filter
+spendingPeriod.addEventListener("change", function() {
+    loadCategories();
+});
 // ==========================================
-// 10. RENDER ALL CATEGORY CARDS
+//  RENDER ALL CATEGORY CARDS
 // ==========================================
 
 function renderCategories(categories) {
 
     // Clear previously displayed cards
-
     categoryGrid.innerHTML = "";
 
-
     // Check whether categories exist
-
     if (categories.length === 0) {
-
         categoryEmptyState.hidden = false;
-
         return;
-
     }
 
-
     // Hide empty state
-
     categoryEmptyState.hidden = true;
 
-
     // Render every category
-
     categories.forEach(function (category) {
-
         renderCategory(category);
-
     });
-
 }
 
-
 // ==========================================
-// 11. LOAD CURRENT USER'S ACTIVE CATEGORIES
+//  LOAD CURRENT USER'S ACTIVE CATEGORIES
 // ==========================================
 
 function loadCategories() {
@@ -939,26 +975,16 @@ function loadCategories() {
 
     }
 
-
     // Retrieve all categories
-
     const categories = ExpenseStorage.getCategories();
 
-
     // Filter current user's active categories
-
     const userCategories = categories.filter(category =>
-
-        category.userId === currentSession.userId &&
-        category.isActive !== false
-
+        category.userId === currentSession.userId
     );
 
-
     // Display categories
-
-    renderCategories(userCategories);
-
+    filterCategories(userCategories);
 }
 
 
