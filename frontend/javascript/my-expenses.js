@@ -7,6 +7,8 @@ document.addEventListener("DOMContentLoaded", function() {
     
     loadExpenseCategories();
 
+     loadQuickCategoryFilters();
+
     loadTransactions();
 
     handleTransactionMenu();
@@ -623,20 +625,188 @@ function loadTransactions() {
         transaction.userId === currentSession.userId
     );
 
-    transactionsTableBody.innerHTML = "";
+    // Pass the current user's transactions to the filtering function.
+    filterTransactions(userTransactions);
+}
 
-    if (userTransactions.length === 0) {
-        transactionsTableBody.innerHTML = `
-            <tr>
-                <td colspan="7">No transactions found.</td>
-            </tr>
-        `;
+// ===================================
+// Search and Filter Features
+// ===================================
+
+const searchInput = document.getElementById("searchInput");
+const searchButton = document.getElementById("searchButton");
+
+const transactionFilter = document.querySelector(".select-transactions");
+const paymentFilter = document.querySelector(".select-payments");
+
+const quickCategoryFilters = document.getElementById("quickCategoryFilters");
+
+let selectedCategoryId = "all";
+function filterTransactions(userTransactions) {
+
+    const searchText = searchInput.value.trim().toLowerCase();
+
+    const selectedType = transactionFilter.value;
+
+    const selectedPayment = paymentFilter.value;
+
+    const categories = ExpenseStorage.getCategories();
+
+    const filteredTransactions = userTransactions.filter(function(transaction) {
+
+        // Find the category associated with this transaction.
+        const category = categories.find(category =>
+            category.id === transaction.categoryId &&
+            category.userId === transaction.userId
+        );
+
+        // Get category name for expenses or source for income.
+        const categoryOrSource = transaction.type === "EXPENSE"
+            ? (category ? category.name : "")
+            : (transaction.incomeSource || "");
+
+        // Search by title, category/source or amount.
+        const matchesSearch =
+            (transaction.title || "").toLowerCase().includes(searchText) ||
+            categoryOrSource.toLowerCase().includes(searchText) ||
+            String(transaction.amount).includes(searchText);
+
+        // Filter by transaction type.
+        const matchesType =
+            selectedType === "All" ||
+            transaction.type === selectedType.toUpperCase();
+
+        // Get the correct payment method.
+        const paymentMethod = transaction.type === "EXPENSE"
+            ? transaction.paymentMethod
+            : transaction.receivedThrough;
+
+        // Filter by payment method.
+        const matchesPayment =
+            selectedPayment === "All" ||
+            paymentMethod === selectedPayment;
+
+        // Filter by expense category.
+        const matchesCategory =
+            selectedCategoryId === "all" ||
+            (transaction.type === "EXPENSE" &&
+             transaction.categoryId === selectedCategoryId);
+
+        // A transaction must satisfy every condition.
+        return matchesSearch &&
+               matchesType &&
+               matchesPayment &&
+               matchesCategory;
+
+    });
+
+    // Display the final filtered transactions.
+    renderTransactions(filteredTransactions);
+
+}
+
+function loadQuickCategoryFilters() {
+
+    const currentSession = ExpenseStorage.getSession();
+
+    if (!currentSession) {
         return;
     }
 
     const categories = ExpenseStorage.getCategories();
 
-    userTransactions.forEach(transaction => {
+    const userCategories = categories.filter(category =>
+        category.userId === currentSession.userId &&
+        category.isActive !== false
+    );
+
+    // Clear previous buttons.
+    quickCategoryFilters.innerHTML = "<span>Quick:</span>";
+
+    // Create the All button.
+    const allButton = document.createElement("button");
+
+    allButton.type = "button";
+    allButton.textContent = "All";
+    allButton.dataset.categoryId = "all";
+    allButton.classList.add("active");
+
+    quickCategoryFilters.appendChild(allButton);
+
+    // Create a button for each category.
+    userCategories.forEach(category => {
+
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.textContent = category.name;
+        button.dataset.categoryId = category.id;
+
+        quickCategoryFilters.appendChild(button);
+
+    });
+
+    selectedCategoryId = "all";
+}
+
+// Search button
+searchButton.addEventListener("click", function() {
+    loadTransactions();
+});
+
+// Transaction type filter
+transactionFilter.addEventListener("change", function() {
+    loadTransactions();
+});
+
+// Payment filter
+paymentFilter.addEventListener("change", function() {
+    loadTransactions();
+});
+
+// Quick category filters
+quickCategoryFilters.addEventListener("click", function(event) {
+
+    const categoryButton = event.target.closest("button");
+
+    if (!categoryButton) {
+        return;
+    }
+
+    selectedCategoryId = categoryButton.dataset.categoryId;
+
+    // Update the active button.
+    quickCategoryFilters.querySelectorAll("button").forEach(button => {
+        button.classList.remove("active");
+    });
+
+    categoryButton.classList.add("active");
+
+    loadTransactions();
+
+});
+
+function renderTransactions(filteredTransactions) {
+
+    const currentSession = ExpenseStorage.getSession();
+
+    const categories = ExpenseStorage.getCategories();
+
+    transactionsTableBody.innerHTML = "";
+
+    // Display an empty message when no matching transactions exist.
+    if (filteredTransactions.length === 0) {
+
+        transactionsTableBody.innerHTML = `
+            <tr>
+                <td colspan="7">No transactions found.</td>
+            </tr>
+        `;
+
+        return;
+    }
+
+    filteredTransactions.forEach(transaction => {
 
         const row = document.createElement("tr");
 
@@ -679,9 +849,7 @@ function loadTransactions() {
                         data-transaction-id="${transaction.id}"
                         aria-label="Transaction actions"
                         aria-expanded="false">
-
                         ⋮
-
                     </button>
 
                     <div class="action-menu">
@@ -690,18 +858,14 @@ function loadTransactions() {
                             type="button"
                             class="edit-action"
                             data-id="${transaction.id}">
-
                             Edit
-
                         </button>
 
                         <button
                             type="button"
                             class="delete-action"
                             data-id="${transaction.id}">
-
                             Delete
-
                         </button>
 
                     </div>
@@ -712,5 +876,6 @@ function loadTransactions() {
         `;
 
         transactionsTableBody.appendChild(row);
+
     });
 }

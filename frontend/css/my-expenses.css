@@ -629,6 +629,7 @@ body {
 
 .search-input::placeholder {
     color: #94A3B8;
+    font-size: 110%;
 }
 
 .search-input:focus {

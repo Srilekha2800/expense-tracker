@@ -465,9 +465,8 @@
 
                 <div class="search-filter">
                     <div class="search">
-
-                        <input type="text" class="search-input" id="searchInput" name="search" placeholder="Search expenses title,categories,amount...">
-                        <button class="search-button">Search</button>
+                        <input type="text" class="search-input" id="searchInput" name="search" placeholder="Search expenses title, categories, amount ...">
+                        <button type="button" class="search-button" id="searchButton">Search</button>
                     </div>
                     
                     <div class="filter">
@@ -499,18 +498,17 @@
 
                 </div>
 
-                <div class="quick-categories">
+                <div class="quick-categories" id="quickCategoryFilters">
 
-                    Quick:
-                    <button type="button">All</button>
-                    <button type="button">🏠 Housing</button>
-                    <button type="button">🍔 Food & Dining</button>
-                    <button type="button">🎬 Entertainment</button>
-                    <button type="button">🚗 Transportation</button>
-                    <button type="button">💻 Work & Tech</button>
-                    <button type="button">🛍️ Shopping</button>
-                    <button type="button">❤️ Health & Fitness</button>
-                    <button type="button">💡 Utilities</button>
+                    <span>Quick:</span>
+
+                    <button
+                        type="button"
+                        class="active"
+                        data-category-id="all">
+                        All
+                    </button>
+
                 </div>
 
             </section>
